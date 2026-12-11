@@ -23,8 +23,8 @@ pnpm-debug.log*
 # jetbrains setting folder
 .idea/
 
-# design images folder
-docs/design
+# design image exports
+docs/design/**/*.png
 
 .wrangler/
 worker-configuration.d.ts
