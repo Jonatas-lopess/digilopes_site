@@ -16,7 +16,7 @@ Institutional website for the Digilopes office: standard info pages (home, about
 
 ## Decisions
 
-Details and rationale in `DECISIONS.md`. Not yet scaffolded.
+Details and rationale in `DECISIONS.md`.
 
 - Astro + `@astrojs/cloudflare`, deployed with Wrangler (D1)
 - Cloudflare free tier only; content and media in R2 (D2)
@@ -25,7 +25,16 @@ Details and rationale in `DECISIONS.md`. Not yet scaffolded.
 
 ## Commands
 
-None yet. After scaffolding, list dev/build/preview/deploy commands here (e.g. `astro dev`, `astro build`, `wrangler deploy`).
+- `npm run dev`: regenerate binding types, start dev server (workerd runtime, local R2 simulation in `.wrangler/`)
+- `npm run build`: regenerate binding types, build to `dist/`
+- `npm run preview`: serve the built Worker locally
+- `npm run deploy`: build and `wrangler deploy`
+- For agent use, run the dev server in background: `npx astro dev --background`; manage with `npx astro dev stop|status|logs`. Run `npx wrangler types` first if bindings changed.
+- No test or lint setup yet.
+
+## Known issues
+
+- `npm audit` reports 5 moderate vulnerabilities from `css-what` (via `svgo` → `css-select` inside `astro`). Accepted: only offered fix is downgrading to Astro 5. Do not run `npm audit fix --force`; recheck on Astro upgrades.
 
 ## Agent skills
 
