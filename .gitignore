@@ -23,5 +23,8 @@ pnpm-debug.log*
 # jetbrains setting folder
 .idea/
 
+# design images folder
+docs/design
+
 .wrangler/
 worker-configuration.d.ts
