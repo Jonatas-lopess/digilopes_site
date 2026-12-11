@@ -1,0 +1,49 @@
+---
+import { Picture } from 'astro:assets';
+import escritorio from '../assets/images/escritorio.png';
+import { site } from '../site';
+---
+
+<section class="hero" aria-labelledby="hero-titulo">
+  <div class="container hero__conteudo">
+    <div class="hero__texto">
+      <p class="etiqueta hero__etiqueta">Contabilidade sem complicação</p>
+
+      <div class="hero__titulo-bloco">
+        <h1 id="hero-titulo" class="hero__titulo">
+          Suas obrigações fiscais <br class="hero__quebra" />em dia, <span class="hero__destaque"
+            >sem dor de cabeça</span
+          >
+        </h1>
+        <p class="hero__publico">Pessoa Física e MEI</p>
+      </div>
+
+      <p class="hero__corpo">
+        Atendimento próximo, prazos acompanhados e tudo explicado de forma simples.
+      </p>
+
+      <div class="hero__acoes">
+        <a class="botao botao--primario" href={site.whatsappUrl}>
+          <img src="/icons/whatsapp-botao.svg" width="22" height="22" alt="" />
+          Falar no WhatsApp
+        </a>
+        <a class="botao botao--secundario" href="#servicos">
+          Ver serviços
+          <img src="/icons/seta.svg" width="18" height="18" alt="" />
+        </a>
+      </div>
+    </div>
+
+    <Picture
+      class="hero__foto"
+      src={escritorio}
+      formats={['avif']}
+      fallbackFormat="webp"
+      widths={[390, 516, 780, 1032]}
+      sizes="(min-width: 64rem) 516px, calc(100vw - 48px)"
+      alt="Mesa de escritório em madeira iluminada pelo sol, com documentos, caneta, pasta e uma planta ao lado da janela"
+      loading="eager"
+      fetchpriority="high"
+    />
+  </div>
+</section>

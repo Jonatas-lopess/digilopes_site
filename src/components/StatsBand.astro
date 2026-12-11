@@ -1,0 +1,25 @@
+---
+const stats = [
+  { icon: 'estrela', value: '— / 5', label: 'Nota no Google' },
+  { icon: 'documentos', value: '—', label: 'Declarações entregues' },
+  { icon: 'relogio', value: 'A confirmar', label: 'Horário de atendimento' },
+];
+---
+
+<section class="sinais" aria-label="Sinais de confiança">
+  <ul class="container sinais__lista">
+    {
+      stats.map(({ icon, value, label }) => (
+        <li class="sinal">
+          <span class="sinal__icone">
+            <img src={`/icons/${icon}.svg`} width="19" height="19" alt="" />
+          </span>
+          <span class="sinal__texto">
+            <strong class="sinal__valor">{value}</strong>
+            <span class="sinal__legenda">{label}</span>
+          </span>
+        </li>
+      ))
+    }
+  </ul>
+</section>

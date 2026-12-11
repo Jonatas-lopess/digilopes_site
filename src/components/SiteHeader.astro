@@ -1,0 +1,35 @@
+---
+import { site } from '../site';
+
+const navItems = [
+  { label: 'Serviços', href: '#servicos' },
+  { label: 'Sobre', href: '#sobre' },
+  { label: 'Dúvidas', href: '#duvidas' },
+  { label: 'Contato', href: '#contato' },
+];
+---
+
+<header class="cabecalho">
+  <div class="container cabecalho__conteudo">
+    <a class="marca" href="/">
+      <span class="marca__logo">
+        <img src="/icons/simbolo.svg" width="27" height="27" alt="" />
+      </span>
+      <span class="marca__texto">
+        <span class="marca__nome">{site.name}</span>
+        <span class="marca__assinatura">{site.tagline}</span>
+      </span>
+    </a>
+
+    <nav class="cabecalho__nav" aria-label="Principal">
+      <ul>
+        {navItems.map(({ label, href }) => <li><a href={href}>{label}</a></li>)}
+      </ul>
+    </nav>
+
+    <a class="cabecalho__whatsapp" href={site.whatsappUrl}>
+      <img src="/icons/whatsapp.svg" width="21" height="21" alt="" />
+      WhatsApp
+    </a>
+  </div>
+</header>
