@@ -14,6 +14,10 @@ Institutional website for the Digilopes office: standard info pages (home, about
 - Git commits use Conventional Commits: `<type>[optional scope]: <description>`. Only `fix` commits have a body, explaining the problem.
 - Functional programming style. Organize files by functionality; prioritize readability and avoid redundancy.
 
+## Design
+
+Figma: https://www.figma.com/design/gb6OcM4dqsLKIjWTCwyeXN/Digilopes?node-id=0-1. PNG exports in `docs/design/` (see its README). Global styles live in `src/styles/global.css`; no `<style>` blocks in components.
+
 ## Decisions
 
 Details and rationale in `DECISIONS.md`.
