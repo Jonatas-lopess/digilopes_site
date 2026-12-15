@@ -42,6 +42,9 @@
   --tipo-indicador: 600 17px/22px var(--fonte-texto);
   --tipo-indicador-espaco: -0.17px;
   --tipo-legenda: 500 12px/16px var(--fonte-texto);
+  --tipo-secao: 600 34px/38px var(--fonte-titulo);
+  --tipo-secao-espaco: -0.51px;
+  --tipo-corpo-menor: 400 16px/24px var(--fonte-texto);
 
   /* Página */
   --pagina-largura: 1272px;
@@ -109,10 +112,82 @@
   --sinal-icone-raio: 7px;
   --sinal-divisor-comprimento: 36px;
 
+  /* Dúvidas */
+  --duvidas-padding: 40px 0 22px;
+  --duvidas-gap: 24px;
+  --duvidas-colunas: minmax(0, 1fr);
+  --duvidas-intro-gap: 12px;
+  --duvidas-descricao-largura: 520px;
+  --duvidas-item-padding: 15px 0 17px;
+  --duvidas-item-gap: 8px;
+  --duvidas-resposta-largura: none;
+
+  @media (min-width: 64rem) {
+    --duvidas-padding: 72px 0 54px;
+    --duvidas-colunas: 408px minmax(0, 1fr);
+    --duvidas-intro-gap: 16px;
+    --duvidas-item-padding: 19px 0;
+    --duvidas-item-gap: 9px;
+    --duvidas-resposta-largura: 660px;
+  }
+
+  /* Contato */
+  --contato-padding: 42px 0 44px;
+  --contato-gap: 24px;
+  --contato-colunas: minmax(0, 1fr);
+  --contato-texto-gap: 12px;
+  --contato-descricao-largura: 520px;
+  --contato-cartao-largura: 516px;
+  --contato-cartao-padding: 18px;
+  --contato-cartao-gap: 16px;
+  --contato-cartao-raio: var(--servico-raio);
+  --contato-botao-alinhamento: stretch;
+  --contato-horario-altura: 18px;
+
+  /* Contato */
+  @media (min-width: 64rem) {
+    --contato-padding: 66px 0;
+    --contato-colunas: minmax(0, 1fr) minmax(0, var(--contato-cartao-largura));
+    --contato-texto-gap: 16px;
+    --contato-cartao-padding: 24px;
+    --contato-cartao-gap: 18px;
+    --contato-botao-alinhamento: flex-start;
+  }
+
+  /* Sobre */
+  --sobre-padding: 40px 0 44px;
+  --sobre-direcao: column;
+  --sobre-alinhamento: stretch;
+  --sobre-bloco-flex: none;
+  --sobre-gap: 24px;
+  --sobre-intro-gap: 12px;
+  --sobre-quebra: none;
+  --sobre-corpo-largura: none;
+  --sobre-cartao-padding: 18px;
+  --sobre-cartao-gap: 14px;
+  --sobre-cartao-raio: 8px;
+  --sobre-item-gap: 12px;
+  --sobre-indice-largura: 20px;
+  --sobre-item-texto-gap: 4px;
+
   @media (min-width: 48rem) {
     --cabecalho-padding: 0;
     --cabecalho-linha-altura: 80px;
     --whatsapp-padding: 0 4px;
+  }
+
+  /* Sobre */
+  @media (min-width: 64rem) {
+    --sobre-padding: 76px 0;
+    --sobre-direcao: row;
+    --sobre-alinhamento: start;
+    --sobre-bloco-flex: 1 0 0;
+    --sobre-intro-gap: 16px;
+    --sobre-quebra: inline;
+    --sobre-corpo-largura: 520px;
+    --sobre-cartao-padding: 24px 28px;
+    --sobre-cartao-gap: 16px;
+    --sobre-item-gap: 16px;
   }
 
   @media (min-width: 64rem) {
@@ -121,6 +196,8 @@
     --tipo-titulo: 600 58px/61px var(--fonte-titulo);
     --tipo-titulo-espaco: -0.928px;
     --tipo-corpo: 400 19px/28px var(--fonte-texto);
+    --tipo-secao: 600 48px/52px var(--fonte-titulo);
+    --tipo-secao-espaco: -0.768px;
 
     --logo-tamanho: 42px;
     --logo-icone: 27px;
@@ -205,6 +282,26 @@ body {
   letter-spacing: var(--tipo-etiqueta-espaco);
   text-transform: uppercase;
   color: var(--cor-leve);
+}
+
+/* Etiqueta com traço; cores via --etiqueta-cor e --etiqueta-traco-cor. */
+.etiqueta--traco {
+  display: flex;
+  align-items: center;
+  gap: var(--etiqueta-gap);
+  color: var(--etiqueta-cor, var(--cor-leve));
+}
+
+.etiqueta--traco::before {
+  content: '';
+  width: var(--etiqueta-traco-largura);
+  height: var(--etiqueta-traco-altura);
+  background: var(--etiqueta-traco-cor, var(--cor-ceu));
+}
+
+.secao__titulo {
+  font: var(--tipo-secao);
+  letter-spacing: var(--tipo-secao-espaco);
 }
 
 /* Cabeçalho */
@@ -327,19 +424,6 @@ body {
   display: flex;
   flex-direction: column;
   gap: var(--hero-texto-gap);
-}
-
-.hero__etiqueta {
-  display: flex;
-  align-items: center;
-  gap: var(--etiqueta-gap);
-}
-
-.hero__etiqueta::before {
-  content: '';
-  width: var(--etiqueta-traco-largura);
-  height: var(--etiqueta-traco-altura);
-  background: var(--cor-ceu);
 }
 
 .hero__titulo-bloco {
@@ -526,4 +610,229 @@ body {
     border-left: var(--borda) solid var(--cor-areia);
     translate: 0 -50%;
   }
+}
+
+/* Sobre */
+.sobre {
+  background: var(--cor-papel);
+  color: var(--cor-ardosia);
+}
+
+.sobre__conteudo {
+  display: flex;
+  flex-direction: var(--sobre-direcao);
+  align-items: var(--sobre-alinhamento);
+  gap: var(--sobre-gap);
+  padding: var(--sobre-padding);
+  border-top: var(--borda) solid var(--cor-areia);
+}
+
+.sobre__intro,
+.sobre__cartao {
+  flex: var(--sobre-bloco-flex);
+}
+
+.sobre__intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sobre-intro-gap);
+}
+
+.sobre__etiqueta {
+  --etiqueta-cor: var(--cor-ardosia);
+  --etiqueta-traco-cor: var(--cor-ardosia);
+}
+
+.sobre__titulo {
+  color: var(--cor-tinta);
+}
+
+.sobre__quebra {
+  display: var(--sobre-quebra);
+}
+
+.sobre__corpo {
+  max-width: var(--sobre-corpo-largura);
+  font: var(--tipo-corpo);
+}
+
+.sobre__cartao {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sobre-cartao-gap);
+  padding: var(--sobre-cartao-padding);
+  background: var(--cor-areia);
+  border-radius: var(--sobre-cartao-raio);
+}
+
+.sobre__rotulo {
+  color: var(--cor-ardosia);
+}
+
+.sobre__lista {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sobre-cartao-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Divisor acima do segundo item: mesmo respiro dos dois lados. */
+.sobre__item {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sobre-item-gap);
+}
+
+.sobre__item + .sobre__item {
+  padding-top: var(--sobre-cartao-gap);
+  border-top: var(--borda) solid var(--cor-papel);
+}
+
+.sobre__indice {
+  flex: none;
+  width: var(--sobre-indice-largura);
+  color: var(--cor-ardosia);
+}
+
+.sobre__item-texto {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sobre-item-texto-gap);
+}
+
+.sobre__item-titulo {
+  margin: 0;
+  font: var(--tipo-indicador);
+  letter-spacing: var(--tipo-indicador-espaco);
+  color: var(--cor-tinta);
+}
+
+.sobre__item-corpo {
+  font: var(--tipo-corpo-menor);
+  color: var(--cor-ardosia);
+}
+
+/* Dúvidas */
+.duvidas {
+  padding: var(--duvidas-padding);
+  background: var(--cor-leve);
+  color: var(--cor-tinta);
+}
+
+.duvidas__conteudo {
+  display: grid;
+  grid-template-columns: var(--duvidas-colunas);
+  align-items: start;
+  gap: var(--duvidas-gap);
+}
+
+.duvidas__intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--duvidas-intro-gap);
+}
+
+.duvidas__etiqueta {
+  --etiqueta-cor: var(--cor-ardosia);
+  --etiqueta-traco-cor: var(--cor-ardosia);
+}
+
+.duvidas__titulo {
+  color: var(--cor-tinta);
+}
+
+.duvidas__descricao {
+  max-width: var(--duvidas-descricao-largura);
+  font: var(--tipo-corpo);
+  color: var(--cor-ardosia);
+}
+
+/* Divisor acima de cada item; nenhum abaixo do último. */
+.duvida {
+  display: flex;
+  flex-direction: column;
+  gap: var(--duvidas-item-gap);
+  padding: var(--duvidas-item-padding);
+  border-top: var(--borda) solid var(--cor-contorno);
+}
+
+.duvida__pergunta {
+  margin: 0;
+  font: var(--tipo-indicador);
+  letter-spacing: var(--tipo-indicador-espaco);
+  color: var(--cor-tinta);
+}
+
+.duvida__resposta {
+  max-width: var(--duvidas-resposta-largura);
+  font: var(--tipo-corpo-menor);
+  color: var(--cor-ardosia);
+}
+
+/* Contato */
+.contato {
+  padding: var(--contato-padding);
+  background: var(--cor-ardosia);
+  color: var(--cor-papel);
+}
+
+.contato__conteudo {
+  display: grid;
+  grid-template-columns: var(--contato-colunas);
+  align-items: center;
+  gap: var(--contato-gap);
+}
+
+.contato__texto {
+  display: flex;
+  flex-direction: column;
+  gap: var(--contato-texto-gap);
+}
+
+.contato__titulo {
+  color: var(--cor-papel);
+}
+
+.contato__corpo {
+  max-width: var(--contato-descricao-largura);
+  color: var(--cor-leve);
+}
+
+.contato__cartao {
+  display: flex;
+  flex-direction: column;
+  gap: var(--contato-cartao-gap);
+  padding: var(--contato-cartao-padding);
+  background: var(--cor-superficie-servico);
+  border: var(--borda) solid var(--cor-linha);
+  border-radius: var(--contato-cartao-raio);
+}
+
+.contato__botao {
+  align-self: var(--contato-botao-alinhamento);
+}
+
+.contato__divisor {
+  margin: 0;
+  border: none;
+  border-top: var(--borda) solid var(--cor-linha);
+}
+
+.contato__horario {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--contato-cartao-gap);
+  min-height: var(--contato-horario-altura);
+  font: var(--tipo-legenda);
+}
+
+.contato__horario-rotulo {
+  color: var(--cor-leve);
+}
+
+.contato__horario-valor {
+  color: var(--cor-papel);
 }

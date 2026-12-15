@@ -1,0 +1,44 @@
+---
+const publicos = [
+  {
+    titulo: 'Pessoa física',
+    texto: 'Apoio para organizar os documentos e preparar a declaração de Imposto de Renda.',
+  },
+  {
+    titulo: 'MEI e pequenos negócios',
+    texto: 'Abertura e regularização de MEI, declaração anual e orientação para abrir empresa.',
+  },
+];
+---
+
+<section id="sobre" class="sobre" aria-labelledby="sobre-titulo">
+  <div class="container sobre__conteudo">
+    <div class="sobre__intro">
+      <p class="etiqueta etiqueta--traco sobre__etiqueta">Sobre a Digilopes</p>
+      <h2 id="sobre-titulo" class="secao__titulo sobre__titulo">
+        Apoio contábil para <br class="sobre__quebra" />declarar e empreender.
+      </h2>
+      <p class="sobre__corpo">
+        A Agência de Serviços Digilopes ajuda pessoas físicas e pequenos negócios a entender o que
+        precisam entregar, quais documentos separar e quais prazos acompanhar.
+      </p>
+    </div>
+
+    <div class="sobre__cartao">
+      <p id="sobre-publicos" class="etiqueta sobre__rotulo">Quem atendemos</p>
+      <ol class="sobre__lista" aria-labelledby="sobre-publicos">
+        {
+          publicos.map(({ titulo, texto }, i) => (
+            <li class="sobre__item">
+              <span class="etiqueta sobre__indice">{String(i + 1).padStart(2, '0')}</span>
+              <div class="sobre__item-texto">
+                <h3 class="sobre__item-titulo">{titulo}</h3>
+                <p class="sobre__item-corpo">{texto}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </div>
+</section>

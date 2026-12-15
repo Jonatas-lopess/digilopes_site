@@ -4,4 +4,6 @@ export const site = {
   tagline: 'Agência de Serviços',
   // TODO: replace with the real https://wa.me/55... link.
   whatsappUrl: '#',
+  // Provisional: real opening hours not defined yet.
+  hours: 'A confirmar',
 };

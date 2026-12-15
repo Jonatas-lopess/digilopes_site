@@ -7,7 +7,12 @@ Exported references in this folder (PNG snapshots of Figma frames):
 
 - `hero/Desktop 1440.png`: homepage hero, 1440px wide
 - `hero/Mobile 390.png`: homepage hero, 390px wide
+- `about/`, `questions/`, `contact/`: the Sobre, Dúvidas and Contato sections, each with `Desktop 1440.png` and `Mobile 390.png`
 
-Figma nodes: `7:2` Hero/Desktop 1440, `7:9` Hero/Mobile 390. Design tokens are Figma variables under `Digilopes/Cor/*` and `Digilopes/Tipo/*`, mirrored as CSS custom properties in `src/styles/global.css`. Icons in `public/icons/` and the hero photo in `src/assets/images/` are exported from Figma.
+Figma nodes (desktop / mobile): Hero `7:2` / `7:9`, Sobre `15:90` / `15:103`, Dúvidas `15:94` / `15:107`, Contato `15:98` / `15:111`. The section frames hold only the section (no header or footer); all of them are sections of the single-page homepage.
+
+Contato was built from its PNG, not from Figma (MCP call limit). Still to confirm against Figma: card radius, border and fills, and whether the hours row uses Legenda 13/18 (repo token `--tipo-legenda` is 12/16).
+
+Design tokens are Figma variables under `Digilopes/Cor/*` and `Digilopes/Tipo/*`, mirrored as CSS custom properties in `src/styles/global.css`. Icons in `public/icons/` and the hero photo in `src/assets/images/` are exported from Figma.
 
 When a PNG and the Figma file disagree, Figma wins; Warn and wait for a decision.

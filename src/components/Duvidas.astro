@@ -1,0 +1,46 @@
+---
+const items = [
+  {
+    question: 'Quais documentos preciso para declarar o IRPF?',
+    answer:
+      'Separe os informes de rendimentos, os comprovantes de despesas dedutíveis e os dados de bens e dívidas. A lista pode variar conforme sua situação.',
+  },
+  {
+    question: 'Posso pedir ajuda com um MEI que já existe?',
+    answer:
+      'Sim. Informe o que você precisa regularizar para identificarmos juntos as pendências e os próximos passos.',
+  },
+  {
+    question: 'O que é a DASN-SIMEI?',
+    answer:
+      'É a declaração anual em que o MEI informa o faturamento do ano anterior. Ela deve ser entregue mesmo se não houve faturamento.',
+  },
+  {
+    question: 'Como começo a abertura de uma empresa?',
+    answer:
+      'Conte que atividade você pretende exercer. A partir disso, podemos orientar sobre o tipo de empresa e os documentos necessários.',
+  },
+];
+---
+
+<section id="duvidas" class="duvidas" aria-labelledby="duvidas-titulo">
+  <div class="container duvidas__conteudo">
+    <div class="duvidas__intro">
+      <p class="etiqueta etiqueta--traco duvidas__etiqueta">Dúvidas</p>
+      <h2 id="duvidas-titulo" class="secao__titulo duvidas__titulo">Perguntas frequentes</h2>
+      <p class="duvidas__descricao">
+        Entenda o que separar para o IRPF, como regularizar seu MEI e por onde começar ao abrir uma empresa.
+      </p>
+    </div>
+    <ul class="duvidas__lista">
+      {
+        items.map(({ question, answer }) => (
+          <li class="duvida">
+            <h3 class="duvida__pergunta">{question}</h3>
+            <p class="duvida__resposta">{answer}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
