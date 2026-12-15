@@ -54,6 +54,13 @@
   --foco-largura: 2px;
   --foco-afastamento: 2px;
 
+  /* Movimento (não vem do Figma) */
+  --mov-rapido: 160ms;
+  --mov-pagina: 240ms;
+  --mov-curva: cubic-bezier(0.2, 0, 0, 1);
+  --mov-elevacao: -2px;
+  --mov-elevacao-cartao: -1px;
+
   /* Cabeçalho */
   --cabecalho-padding: 12px 0 10px;
   --cabecalho-gap: 2px;
@@ -255,6 +262,10 @@ picture {
   max-width: 100%;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 a {
   color: inherit;
   text-decoration: none;
@@ -386,6 +397,30 @@ body {
   font: var(--tipo-navegacao);
 }
 
+.cabecalho__nav a,
+.cabecalho__whatsapp {
+  transition: color var(--mov-rapido) var(--mov-curva);
+}
+
+.cabecalho__nav a {
+  text-decoration: underline 2px transparent;
+  text-underline-offset: 6px;
+  transition:
+    color var(--mov-rapido) var(--mov-curva),
+    text-decoration-color var(--mov-rapido) var(--mov-curva);
+}
+
+@media (hover: hover) {
+  .cabecalho__nav a:hover,
+  .cabecalho__whatsapp:hover {
+    color: var(--cor-ambar);
+  }
+
+  .cabecalho__nav a:hover {
+    text-decoration-color: var(--cor-ambar);
+  }
+}
+
 .cabecalho__whatsapp {
   grid-area: whatsapp;
   justify-self: end;
@@ -469,6 +504,10 @@ body {
   border-radius: var(--botao-raio);
   font: var(--tipo-botao);
   white-space: nowrap;
+  transition:
+    transform var(--mov-rapido) var(--mov-curva),
+    background-color var(--mov-rapido) var(--mov-curva),
+    border-color var(--mov-rapido) var(--mov-curva);
 }
 
 .botao--primario {
@@ -482,6 +521,24 @@ body {
   flex: none;
   padding: var(--botao-secundario-padding);
   border: var(--borda) solid var(--cor-contorno);
+}
+
+@media (hover: hover) {
+  .botao:hover {
+    transform: translateY(var(--mov-elevacao));
+  }
+
+  .botao--primario:hover {
+    background: color-mix(in srgb, var(--cor-ambar), white 12%);
+  }
+
+  .botao--secundario:hover {
+    border-color: var(--cor-papel);
+  }
+}
+
+.botao:active {
+  transform: translateY(0) scale(0.98);
 }
 
 .hero__foto {
@@ -531,6 +588,17 @@ body {
   background: var(--cor-superficie-servico);
   border: var(--borda) solid var(--cor-linha);
   border-radius: var(--servico-raio);
+  transition:
+    transform var(--mov-rapido) var(--mov-curva),
+    border-color var(--mov-rapido) var(--mov-curva);
+}
+
+@media (hover: hover) {
+  .servico:hover,
+  .contato__cartao:hover {
+    transform: translateY(var(--mov-elevacao-cartao));
+    border-color: var(--cor-contorno);
+  }
 }
 
 .servico__nome {
@@ -808,6 +876,9 @@ body {
   background: var(--cor-superficie-servico);
   border: var(--borda) solid var(--cor-linha);
   border-radius: var(--contato-cartao-raio);
+  transition:
+    transform var(--mov-rapido) var(--mov-curva),
+    border-color var(--mov-rapido) var(--mov-curva);
 }
 
 .contato__botao {
@@ -835,4 +906,69 @@ body {
 
 .contato__horario-valor {
   color: var(--cor-papel);
+}
+
+/* Movimento: transição entre páginas (CSS nativo, sem JS) */
+
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: var(--mov-pagina);
+  animation-timing-function: var(--mov-curva);
+}
+
+/* Movimento: entrada das seções ao rolar (teste; só onde há suporte) */
+
+@keyframes revelar {
+  from {
+    opacity: 0;
+    translate: 0 32px;
+  }
+}
+
+/* A timeline vem da seção (fixa), não do conteúdo que se move: evita tremor. */
+@supports (animation-timeline: view()) {
+  .sobre,
+  .duvidas,
+  .contato {
+    view-timeline: --secao block;
+  }
+
+  .sobre__conteudo,
+  .duvidas__conteudo,
+  .contato__conteudo {
+    animation: revelar linear both;
+    animation-timeline: --secao;
+    animation-range: cover 0% cover 30%;
+  }
+
+  /* Última seção: o fim da página limita a rolagem, então termina antes de a seção entrar por inteiro. */
+  .contato__conteudo {
+    animation-range: entry 0% entry 85%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sobre__conteudo,
+  .duvidas__conteudo,
+  .contato__conteudo {
+    animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
 }
