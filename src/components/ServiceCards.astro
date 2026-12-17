@@ -1,15 +1,5 @@
 ---
-// TODO: point each service to its own page once those exist.
-const services = [
-    { label: "Declaração de IRPF", icon: "irpf", href: "#servicos" },
-    {
-        label: "Abertura e regularização de MEI",
-        icon: "mei",
-        href: "#servicos",
-    },
-    { label: "DASN-SIMEI", icon: "dasn", href: "#servicos" },
-    { label: "Abertura de empresa", icon: "empresa", href: "#servicos" },
-];
+import { servicos } from "../servicos";
 ---
 
 <section id="servicos" class="servicos" aria-labelledby="servicos-titulo">
@@ -18,16 +8,16 @@ const services = [
             Serviços Principais
         </h2>
         <ul class="servicos__lista">
-            {services.map(({ label, icon, href }) => (
+            {servicos.map(({ slug, nome, icone }) => (
                 <li>
-                    <a class="servico" href={href}>
+                    <a class="servico" href={`/servicos#${slug}`}>
                         <img
-                            src={`/icons/${icon}.svg`}
+                            src={`/icons/${icone}.svg`}
                             width="21"
                             height="21"
                             alt=""
                         />
-                        <span class="servico__nome">{label}</span>
+                        <span class="servico__nome">{nome}</span>
                         <img
                             class="servico__chevron"
                             src="/icons/chevron.svg"

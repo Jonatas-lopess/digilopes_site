@@ -1,0 +1,34 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import AcordeaoServicos from '../components/AcordeaoServicos.astro';
+import { site } from '../site';
+---
+
+<BaseLayout
+  title={`Serviços | ${site.name}`}
+  description="Veja como podemos ajudar com seu Imposto de Renda, MEI ou abertura de empresa, e quais documentos separar."
+>
+  <SiteHeader />
+  <main>
+    <div class="container pagina-servicos__intro">
+      <h1 class="secao__titulo">Serviços</h1>
+      <p class="pagina-servicos__apresentacao">
+        Veja como podemos ajudar com seu Imposto de Renda, MEI ou abertura de empresa.
+      </p>
+    </div>
+
+    <div class="pagina-servicos__corpo">
+      <div class="container pagina-servicos__conteudo">
+        <div class="pagina-servicos__orientacao">
+          <p class="etiqueta etiqueta--traco pagina-servicos__etiqueta">Antes do atendimento</p>
+          <p class="pagina-servicos__chamada">Abra um serviço para ver o que separar.</p>
+          <p class="pagina-servicos__nota">
+            A lista é inicial. Confirme com a Digilopes o que se aplica ao seu caso.
+          </p>
+        </div>
+        <AcordeaoServicos />
+      </div>
+    </div>
+  </main>
+</BaseLayout>
