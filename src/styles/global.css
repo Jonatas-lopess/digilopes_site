@@ -207,6 +207,10 @@
   --contato-horario-altura: 18px;
   --contato-endereco-gap: 4px;
 
+  /* Página não encontrada */
+  --nao-encontrada-padding: 72px 0;
+  --nao-encontrada-gap: 16px;
+
   /* Rodapé */
   --rodape-padding: 20px 0 24px;
 
@@ -1059,6 +1063,26 @@ body {
 
 .contato__endereco-valor {
   color: var(--cor-papel);
+}
+
+/* Página não encontrada */
+.nao-encontrada {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--nao-encontrada-gap);
+  padding: var(--nao-encontrada-padding);
+}
+
+.nao-encontrada__corpo {
+  max-width: var(--corpo-largura);
+  color: var(--cor-leve);
+}
+
+.nao-encontrada__acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--acoes-gap);
 }
 
 /* Rodapé */

@@ -2,7 +2,7 @@
 import { site } from '../site';
 
 interface Props {
-  whatsappUrl: string;
+  whatsappUrl?: string;
 }
 
 const { whatsappUrl } = Astro.props;
@@ -33,9 +33,11 @@ const navItems = [
       </ul>
     </nav>
 
-    <a class="cabecalho__whatsapp" href={whatsappUrl}>
-      <img src="/icons/whatsapp.svg" width="21" height="21" alt="" />
-      WhatsApp
-    </a>
+    {whatsappUrl && (
+      <a class="cabecalho__whatsapp" href={whatsappUrl}>
+        <img src="/icons/whatsapp.svg" width="21" height="21" alt="" />
+        WhatsApp
+      </a>
+    )}
   </div>
 </header>

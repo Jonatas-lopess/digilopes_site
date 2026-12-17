@@ -1,0 +1,23 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import { site } from "../site";
+---
+
+<BaseLayout
+    title={`Página não encontrada | ${site.name}`}
+    description="A página que você procura não existe ou mudou de endereço."
+>
+    <SiteHeader />
+    <main class="container nao-encontrada">
+        <p class="etiqueta etiqueta--traco">Erro 404</p>
+        <h1 class="secao__titulo">Página não encontrada</h1>
+        <p class="nao-encontrada__corpo">
+            A página que você procura não existe ou mudou de endereço.
+        </p>
+        <div class="nao-encontrada__acoes">
+            <a class="botao botao--primario" href="/">Voltar ao início</a>
+            <a class="botao botao--secundario" href="/servicos">Ver serviços</a>
+        </div>
+    </main>
+</BaseLayout>
