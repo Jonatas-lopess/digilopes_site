@@ -21,7 +21,8 @@ export const servicos: Servico[] = [
       'Comprovantes de despesas dedutíveis, como saúde e educação, se houver.',
       'Dados de bens, dívidas e dependentes, conforme o caso.',
     ],
-    atencao: 'Se já declarou antes, separe também a última declaração e o recibo de entrega.',
+        atencao: 'Se já declarou antes, separe também a última declaração e o recibo de entrega.',
+    whatsUrl: 'https://wa.me/+5524992690072?text=Ol%C3%A1!%20Encontrei%20voc%C3%AAs%20pelo%20site%20e%20tenho%20interesse%20na%20Declara%C3%A7%C3%A3o%20de%20IRPF.'
   },
   {
     slug: 'mei',
@@ -33,7 +34,8 @@ export const servicos: Servico[] = [
       'Endereço e descrição da atividade que pretende exercer.',
       'Para regularização: CNPJ do MEI e avisos de pendências, se houver.',
     ],
-    atencao: 'Antes de abrir, confirme se sua atividade é permitida para MEI. Não compartilhe sua senha gov.br.',
+      atencao: 'Antes de abrir, confirme se sua atividade é permitida para MEI. Não compartilhe sua senha gov.br.',
+    whatsUrl: 'https://wa.me/+5524992690072?text=Ol%C3%A1!%20Encontrei%20voc%C3%AAs%20pelo%20site%20e%20tenho%20interesse%20na%20Abertura%20e%20regulariza%C3%A7%C3%A3o%20de%20MEI.'
   },
   {
     slug: 'dasn-simei',
@@ -45,7 +47,8 @@ export const servicos: Servico[] = [
       'Total da receita bruta do ano, por tipo de atividade quando aplicável.',
       'Informação sobre contratação de empregado no período, se houver.',
     ],
-    atencao: 'A declaração deve ser entregue mesmo que não tenha havido faturamento.',
+      atencao: 'A declaração deve ser entregue mesmo que não tenha havido faturamento.',
+    whatsUrl: 'https://wa.me/+5524992690072?text=Ol%C3%A1!%20Encontrei%20voc%C3%AAs%20pelo%20site%20e%20tenho%20interesse%20na%20DASN-SIMEI.'
   },
   {
     slug: 'abertura-de-empresa',
@@ -57,6 +60,7 @@ export const servicos: Servico[] = [
       'Endereço pretendido e descrição das atividades.',
       'Informações iniciais sobre capital e participação dos sócios, se aplicável.',
     ],
-    atencao: 'Antes de assumir um imóvel, verifique se a atividade é permitida no endereço.',
+      atencao: 'Antes de assumir um imóvel, verifique se a atividade é permitida no endereço.',
+    whatsUrl: 'https://wa.me/+5524992690072?text=Ol%C3%A1!%20Encontrei%20voc%C3%AAs%20pelo%20site%20e%20tenho%20interesse%20na%20Abertura%20de%20Empresa.'
   },
 ];
