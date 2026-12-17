@@ -1,0 +1,211 @@
+---
+import '../styles/admin.css';
+import { ler } from '../conteudo/armazenamento';
+import { avaliacoesVisiveis, icones } from '../conteudo/modelo';
+import { site } from '../site';
+
+export const prerender = false;
+
+const conteudo = await ler();
+const abas = [
+  { id: 'contato', rotulo: 'Contato' },
+  { id: 'servicos', rotulo: 'Serviços' },
+  { id: 'avaliacoes', rotulo: 'Avaliações' },
+  { id: 'duvidas', rotulo: 'Dúvidas' },
+  { id: 'numeros', rotulo: 'Números' },
+];
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Painel | {site.name}</title>
+  </head>
+  <body>
+    <form id="painel" novalidate>
+      <header class="topo">
+        <div>
+          <h1>Painel {site.name}</h1>
+          <a href="/" target="_blank" rel="noopener">Ver o site</a>
+        </div>
+        <div class="abas" role="tablist">
+          {abas.map(({ id, rotulo }, i) => (
+            <button
+              type="button"
+              role="tab"
+              id={`aba-${id}`}
+              aria-controls={`secao-${id}`}
+              aria-selected={i === 0 ? 'true' : 'false'}
+            >
+              {rotulo}
+            </button>
+          ))}
+        </div>
+      </header>
+
+      <main>
+        <section id="secao-contato" role="tabpanel" aria-labelledby="aba-contato">
+          <label>
+            <span>Número do WhatsApp</span>
+            <input data-campo="contato.whatsapp" type="tel" maxlength="40" />
+            <small>Com código do país e DDD, por exemplo +55 24 99999-9999. Vale para todos os botões do site.</small>
+          </label>
+          <label>
+            <span>Mensagem padrão do WhatsApp</span>
+            <textarea data-campo="contato.mensagem" rows="3" maxlength="500"></textarea>
+            <small>Texto que já vem escrito quando o cliente abre a conversa.</small>
+          </label>
+          <label>
+            <span>Horário de atendimento</span>
+            <input data-campo="contato.horario" maxlength="80" />
+          </label>
+          <label>
+            <span>Endereço</span>
+            <textarea data-campo="contato.endereco" rows="3" maxlength="500"></textarea>
+          </label>
+        </section>
+
+        <section id="secao-servicos" role="tabpanel" aria-labelledby="aba-servicos" hidden>
+          <div class="lista" data-lista="servicos"></div>
+          <button type="button" data-adicionar="servicos">Adicionar serviço</button>
+        </section>
+
+        <section id="secao-avaliacoes" role="tabpanel" aria-labelledby="aba-avaliacoes" hidden>
+          <p class="alerta" data-alerta-avaliacoes={avaliacoesVisiveis.min} role="status" hidden>
+            Com menos de {avaliacoesVisiveis.min} avaliações, a seção de avaliações não aparece no site.
+          </p>
+          <p class="nota">O site mostra até {avaliacoesVisiveis.max} avaliações, as de mais estrelas primeiro.</p>
+          <label>
+            <span>Link "Ver todas no Google"</span>
+            <input data-campo="avaliacoes.googleUrl" type="url" maxlength="4000" />
+            <small>Deve começar com https://. Deixe em branco para esconder o botão.</small>
+          </label>
+          <div class="lista" data-lista="avaliacoes.itens"></div>
+          <button type="button" data-adicionar="avaliacoes.itens">Adicionar avaliação</button>
+        </section>
+
+        <section id="secao-duvidas" role="tabpanel" aria-labelledby="aba-duvidas" hidden>
+          <div class="lista" data-lista="duvidas"></div>
+          <button type="button" data-adicionar="duvidas">Adicionar pergunta</button>
+        </section>
+
+        <section id="secao-numeros" role="tabpanel" aria-labelledby="aba-numeros" hidden>
+          <label>
+            <span>Nota no Google (de 0 a 5)</span>
+            <input data-campo="numeros.nota" type="number" min="0" max="5" step="0.1" />
+          </label>
+          <label>
+            <span>Declarações entregues</span>
+            <input data-campo="numeros.declaracoes" maxlength="30" />
+            <small>Aparece exatamente como digitado, por exemplo +5000.</small>
+          </label>
+        </section>
+      </main>
+
+      <footer class="rodape">
+        <div class="retorno" role="status" aria-live="polite"></div>
+        <button type="submit" class="salvar">Salvar</button>
+      </footer>
+    </form>
+
+    <template data-modelo="servicos">
+      <fieldset class="item">
+        <legend></legend>
+        <input type="hidden" data-campo="slug" />
+        <label>
+          <span>Nome</span>
+          <input data-campo="nome" maxlength="120" />
+        </label>
+        <label>
+          <span>Resumo</span>
+          <textarea data-campo="resumo" rows="2" maxlength="300"></textarea>
+        </label>
+        <div class="icones" role="radiogroup" aria-label="Ícone">
+          <span>Ícone</span>
+          {icones.map(({ valor, rotulo }) => (
+            <label class="icone">
+              <input type="radio" data-campo="icone" value={valor} />
+              <img src={`/icons/${valor}.svg`} width="21" height="21" alt="" />
+              {rotulo}
+            </label>
+          ))}
+        </div>
+        <label>
+          <span>Documentos para separar</span>
+          <textarea data-campo="documentos" data-linhas rows="5"></textarea>
+          <small>Um documento por linha.</small>
+        </label>
+        <label>
+          <span>Atenção</span>
+          <textarea data-campo="atencao" rows="3" maxlength="1000"></textarea>
+        </label>
+        <label>
+          <span>Mensagem do WhatsApp para este serviço</span>
+          <textarea data-campo="mensagem" rows="2" maxlength="500"></textarea>
+          <small>Opcional. Em branco, usa a mensagem padrão.</small>
+        </label>
+        <div class="acoes">
+          <button type="button" data-mover="-1">Subir</button>
+          <button type="button" data-mover="1">Descer</button>
+          <button type="button" data-remover class="perigo">Remover</button>
+        </div>
+      </fieldset>
+    </template>
+
+    <template data-modelo="avaliacoes.itens">
+      <fieldset class="item">
+        <legend></legend>
+        <label>
+          <span>Autor</span>
+          <input data-campo="autor" maxlength="120" />
+        </label>
+        <label>
+          <span>Estrelas</span>
+          <select data-campo="estrelas" data-numero>
+            {[5, 4, 3, 2, 1].map((n) => <option value={n}>{'★'.repeat(n) + '☆'.repeat(5 - n)}</option>)}
+          </select>
+        </label>
+        <label>
+          <span>Texto</span>
+          <textarea data-campo="texto" rows="4" maxlength="2000"></textarea>
+        </label>
+        <div class="acoes">
+          <button type="button" data-remover class="perigo">Remover</button>
+        </div>
+      </fieldset>
+    </template>
+
+    <template data-modelo="duvidas">
+      <fieldset class="item">
+        <legend></legend>
+        <label>
+          <span>Pergunta</span>
+          <input data-campo="pergunta" maxlength="300" />
+        </label>
+        <label>
+          <span>Resposta</span>
+          <textarea data-campo="resposta" rows="4" maxlength="3000"></textarea>
+        </label>
+        <div class="acoes">
+          <button type="button" data-mover="-1">Subir</button>
+          <button type="button" data-mover="1">Descer</button>
+          <button type="button" data-remover class="perigo">Remover</button>
+        </div>
+      </fieldset>
+    </template>
+
+    <script
+      type="application/json"
+      id="conteudo"
+      is:inline
+      set:html={JSON.stringify(conteudo).replaceAll('<', '\\u003c')}
+    />
+    <script>
+      import '../admin/cliente/painel';
+    </script>
+  </body>
+</html>

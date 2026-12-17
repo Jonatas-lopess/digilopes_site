@@ -3,13 +3,19 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import AcordeaoServicos from '../components/AcordeaoServicos.astro';
 import { site } from '../site';
+import { lerParaPagina } from '../conteudo/armazenamento';
+import { linkWhatsapp } from '../conteudo/whatsapp';
+
+export const prerender = false;
+
+const conteudo = await lerParaPagina(Astro.cache);
 ---
 
 <BaseLayout
   title={`Serviços | ${site.name}`}
   description="Veja como podemos ajudar com seu Imposto de Renda, MEI ou abertura de empresa, e quais documentos separar."
 >
-  <SiteHeader />
+  <SiteHeader whatsappUrl={linkWhatsapp(conteudo.contato)} />
   <main>
     <div class="container pagina-servicos__intro">
       <h1 class="secao__titulo">Serviços</h1>
@@ -27,7 +33,7 @@ import { site } from '../site';
             A lista é inicial. Confirme com a Digilopes o que se aplica ao seu caso.
           </p>
         </div>
-        <AcordeaoServicos />
+        <AcordeaoServicos {conteudo} />
       </div>
     </div>
   </main>

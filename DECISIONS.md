@@ -20,15 +20,23 @@
 
 **Decision:**
 - Pages with no R2-backed content (layout-only, 404, etc.) stay prerendered.
-- Pages whose content lives in R2 use `export const prerender = false`, read from R2, and call `Astro.cache.set({ maxAge, swr, tags })`. Cache provider is `cacheCloudflare()` from `@astrojs/cloudflare/cache` (needs adapter v14+), set in `astro.config.mjs`.
-- When the admin saves content to R2, the same endpoint calls `context.cache.invalidate({ tags })`. Tag names must match between page and save endpoint (one tag per page slug).
+- All editable content is one R2 object, `content.json`; while it doesn't exist, pages render the defaults in `src/conteudo/modelo.ts`.
+- Pages that show that content use `export const prerender = false` and read it through `lerParaPagina` (`src/conteudo/armazenamento.ts`), which calls `Astro.cache.set({ maxAge, swr, tags })`. Cache provider is `cacheCloudflare()` from `@astrojs/cloudflare/cache` (needs adapter v14+), set in `astro.config.mjs`.
+- When the admin saves, the save endpoint calls `context.cache.invalidate({ tags })` with the same single tag (`content`): one file, so one tag for all the pages that read it.
+- `imageService: 'compile'` only optimizes images in prerendered pages. On-demand pages include optimized images from a prerendered partial (see `Hero.astro` and `src/pages/partials/`).
 
 **Why:** Fully static pages would need a rebuild/deploy for every content edit. Route caching gives static-like performance with edits going live immediately. Astro's built-in `isr` option exists only on the Vercel adapter.
 
-**To verify on first deploy:** `cacheCloudflare()` implements both tag- and path-based invalidation as tag purges through the Worker cache API; confirm purging works on the free plan.
+**To verify on first deploy:** `cacheCloudflare()` implements both tag- and path-based invalidation as tag purges through the Worker cache API; confirm purging works on the free plan. Local workerd has no `cache.purge`, so saving locally always shows the "pode levar até uma hora" warning.
 
 ## D4. Admin auth: Cloudflare Access
 
-**Decision:** `/admin*` and `/api/admin*` are protected by Cloudflare Access (Zero Trust free tier), configured in the Cloudflare dashboard. No app-level login code.
+**Decision:** `/admin*` and `/api/admin*` are protected by Cloudflare Access (Zero Trust free tier), configured in the Cloudflare dashboard. No passwords or login code in the app. The Worker still verifies the `Cf-Access-Jwt-Assertion` token on those paths (`src/middleware.ts`: signature against the team JWKS, `aud`, `iss`, expiry) and answers 403 if it is invalid or the env vars are missing. Only `astro dev` skips the check. Writes must be same-origin and go through `/api/admin*`; Astro Actions are not used because `/_actions/*` is outside the protected paths.
 
-**Why:** No passwords, sessions or auth code to maintain; free for up to 50 users.
+**Why:** No passwords or sessions to maintain; free for up to 50 users. The token check keeps the admin closed if the Access configuration is missing, wrong, or bypassed through another hostname. Preview URLs are disabled (`preview_urls: false`) for the same reason.
+
+**Manual setup:**
+1. Create the bucket: `npx wrangler r2 bucket create digilopes-content`.
+2. In Zero Trust, create one self-hosted Access application with two paths on the site's hostname, `admin*` and `api/admin*`, and an Allow policy with a single rule: Emails = the admin's address.
+3. Set the Worker secrets: `npx wrangler secret put ACCESS_TEAM_DOMAIN` (e.g. `<team>.cloudflareaccess.com`, no `https://`) and `npx wrangler secret put ACCESS_AUD` (the application's Audience tag).
+4. Go-live: attach the custom domain, point the Access application at it, then set `"workers_dev": false` in `wrangler.jsonc` and redeploy. Not before: without a custom domain it makes the site unreachable.

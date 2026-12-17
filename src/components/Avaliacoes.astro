@@ -1,46 +1,29 @@
 ---
-type Review = { author: string; rating: 1 | 2 | 3 | 4 | 5; text: string };
+import {
+    avaliacoesVisiveis as visiveis,
+    type Avaliacao,
+    type Conteudo,
+} from "../conteudo/modelo";
 
-// Copy real reviews from the Google Business profile, e.g.
-// { author: 'Nome', rating: 5, text: 'Texto da avaliação.' }
-const reviews: Review[] = [
-    {
-        author: "Aline do val",
-        rating: 5,
-        text: "Já estamos juntos há mais de 3 anos confiando no excelente trabalho da DigiLopes. Super indico!!! Pode confiar. Parabéns pela competência e compromisso.",
-    },
-    {
-        author: "Jeferson Barros",
-        rating: 5,
-        text: "Muito bom, a anos já faço meu IRPF com eles , e sem problemas , a vantagem e que quando chega no prazo , já logo pedem o nossos documentos,aí não tem como esquecer.",
-    },
-    {
-        author: "Ana Paula Camilo",
-        rating: 5,
-        text: "Faço minha declaração do IR com eles há anos. Profissionais altamente comprometidos com os clientes. Indico!",
-    },
-];
+interface Props {
+    avaliacoes: Conteudo["avaliacoes"];
+}
 
-// TODO: link to the Google Business reviews page; the link is hidden while empty.
-const googleUrl =
-    "https://www.google.com/search?q=ag%C3%AAncia+digilopes&sca_esv=f30879f16894ffb4&sxsrf=AKL5yDh5TsznIgnrsMSkC7rfD-nFPG0gkg%3A1797517183191&source=hp&ei=f-8ja8LjCbip1sQP5bXGyAw&iflsig=AHSINFcAAAAAayP9j3kex8c9tmOOaK4jwV_UnvVCzWaL&uact=5&oq=ag%C3%AAncia+digilopes&gs_lp=Egdnd3Mtd2l6IhJhZ8OqbmNpYSBkaWdpbG9wZXMyBRAhGKABMgUQIRigATIFECEYoAFIxyRQwgZYpyBwAXgAkAEAmAGvAaAB-w-qAQQwLjE3sAEAuAEDyAEA-AEBmAISoALDEKgCAsICBxAjGOoCGCfCAhEQLhiABBixAxiDARjHARjRA8ICCxAuGIAEGLEDGIMBwgILEAAYgAQYsQMYgwHCAhEQABiABBiKBRiNBhixAxiDAcICDhAuGIAEGIoFGLEDGIMBwgIFEAAYgATCAg4QABiABBiKBRixAxiDAcICCBAAGIAEGLQHwgIIEAAYgAQYsQPCAgsQLhiABBjHARivAcICBxAAGIAEGA3CAgYQABgeGA3CAggQABgIGB4YDcICCBAAGIAEGKIEwgIFEAAY7wWYAwbiAwQYACBd4gMEGAAgXuIDBBgAIF_iAwQYACBg4gMEGAAgYeIDBBgAIGLxBUEIFsZ9rWJ4kgcEMS4xN6AHtmCyBwQwLjE3uAe9EMIHBjMuMTMuMsgHKoAIAQ&sclient=gws-wiz&zx=1797521320753#lrd=0x9e990a5560cf57:0x510deab83d0779e7,1,,,,";
+const { googleUrl, itens } = Astro.props.avaliacoes;
 
-const MIN = 3;
-const MAX = 5;
-
-const placeholders: Review[] = Array.from({ length: MIN }, (_, i) => ({
-    author: `Cliente ${i + 1}`,
-    rating: 5,
-    text: "Exemplo visível só em desenvolvimento. Substitua por uma avaliação real do Google.",
+const placeholders: Avaliacao[] = Array.from({ length: visiveis.min }, (_, i) => ({
+    autor: `Cliente ${i + 1}`,
+    estrelas: 5,
+    texto: "Exemplo visível só em desenvolvimento. Substitua por uma avaliação real do Google.",
 }));
 
 const source =
-    reviews.length === 0 && import.meta.env.DEV ? placeholders : reviews;
-const shown = source.toSorted((a, b) => b.rating - a.rating).slice(0, MAX);
+    itens.length === 0 && import.meta.env.DEV ? placeholders : itens;
+const shown = source.toSorted((a, b) => b.estrelas - a.estrelas).slice(0, visiveis.max);
 const stars = (rating: number) => "★".repeat(rating) + "☆".repeat(5 - rating);
 ---
 
-{shown.length >= MIN && (
+{shown.length >= visiveis.min && (
     <section
         id="avaliacoes"
         class="avaliacoes"
@@ -55,18 +38,18 @@ const stars = (rating: number) => "★".repeat(rating) + "☆".repeat(5 - rating
             </div>
 
             <ul class="avaliacoes__lista">
-                {shown.map(({ author, rating, text }) => (
+                {shown.map(({ autor, estrelas, texto }) => (
                     <li class="avaliacao">
                         <span
                             class="avaliacao__estrelas"
                             role="img"
-                            aria-label={`${rating} de 5 estrelas`}
+                            aria-label={`${estrelas} de 5 estrelas`}
                         >
-                            {stars(rating)}
+                            {stars(estrelas)}
                         </span>
-                        <blockquote class="avaliacao__texto">{text}</blockquote>
+                        <blockquote class="avaliacao__texto">{texto}</blockquote>
                         <p class="avaliacao__autor">
-                            {author}
+                            {autor}
                             <span class="avaliacao__origem">
                                 Avaliação no Google
                             </span>

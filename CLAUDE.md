@@ -16,7 +16,7 @@ Institutional website for the Digilopes office: standard info pages (home, about
 
 ## Design
 
-Figma: https://www.figma.com/design/gb6OcM4dqsLKIjWTCwyeXN/Digilopes?node-id=0-1. PNG exports in `docs/design/` (see its README). Global styles live in `src/styles/global.css`; no `<style>` blocks in components.
+Figma: https://www.figma.com/design/gb6OcM4dqsLKIjWTCwyeXN/Digilopes?node-id=0-1. PNG exports in `docs/design/` (see its README). Public styles live in `src/styles/global.css`, admin styles in `src/styles/admin.css`; no `<style>` blocks in components.
 
 ## Decisions
 
@@ -25,13 +25,13 @@ Details and rationale in `DECISIONS.md`.
 - Astro + `@astrojs/cloudflare`, deployed with Wrangler (D1)
 - Cloudflare free tier only; content and media in R2 (D2)
 - R2-backed pages render on demand with `Astro.cache`; admin saves invalidate by tag (D3)
-- Admin protected by Cloudflare Access; no app login code (D4)
+- Admin protected by Cloudflare Access, with the Access token verified in middleware; no app login code (D4)
 
 ## Commands
 
 - `npm run dev`: regenerate binding types, start dev server (workerd runtime, local R2 simulation in `.wrangler/`)
 - `npm run build`: regenerate binding types, build to `dist/`
-- `npm run preview`: serve the built Worker locally
+- `npm run preview`: serve the built Worker locally (`/admin` answers 403 without an Access token; use `npm run dev` for the admin)
 - `npm run deploy`: build and `wrangler deploy`
 - For agent use, run the dev server in background: `npx astro dev --background`; manage with `npx astro dev stop|status|logs`. Run `npx wrangler types` first if bindings changed.
 - No test or lint setup yet.

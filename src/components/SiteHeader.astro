@@ -1,6 +1,12 @@
 ---
 import { site } from '../site';
 
+interface Props {
+  whatsappUrl: string;
+}
+
+const { whatsappUrl } = Astro.props;
+
 const navItems = [
   { label: 'Serviços', href: '/servicos' },
   { label: 'Sobre', href: '/#sobre' },
@@ -27,7 +33,7 @@ const navItems = [
       </ul>
     </nav>
 
-    <a class="cabecalho__whatsapp" href={site.whatsappUrl}>
+    <a class="cabecalho__whatsapp" href={whatsappUrl}>
       <img src="/icons/whatsapp.svg" width="21" height="21" alt="" />
       WhatsApp
     </a>

@@ -1,10 +1,16 @@
 ---
-import { servicos } from '../servicos';
-import { site } from '../site';
+import type { Conteudo } from '../conteudo/modelo';
+import { linkWhatsapp } from '../conteudo/whatsapp';
+
+interface Props {
+  conteudo: Conteudo;
+}
+
+const { contato, servicos } = Astro.props.conteudo;
 ---
 
 <div class="acordeao">
-  {servicos.map(({ slug, nome, resumo, documentos, atencao, whatsUrl }) => (
+  {servicos.map(({ slug, nome, resumo, documentos, atencao, mensagem }) => (
     <details id={slug} class="acordeao__item">
       <summary class="acordeao__resumo">
         <span class="acordeao__texto">
@@ -25,7 +31,7 @@ import { site } from '../site';
           <h3 class="acordeao__subtitulo">Atenção</h3>
           <p>{atencao}</p>
         </div>
-        <a class="acordeao__whatsapp" href={whatsUrl || site.whatsappUrl}>
+        <a class="acordeao__whatsapp" href={linkWhatsapp(contato, mensagem)}>
           <span>Falar no WhatsApp</span>
           <img src="/icons/externo.svg" width="15" height="15" alt="" />
         </a>

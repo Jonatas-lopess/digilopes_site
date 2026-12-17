@@ -1,0 +1,6 @@
+{
+  // Browser code: kept out of the root config, whose Workers types redeclare the DOM `Element`.
+  "extends": "astro/tsconfigs/strict",
+  "include": ["**/*.ts"],
+  "exclude": []
+}

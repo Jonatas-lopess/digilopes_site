@@ -15,6 +15,7 @@
   "dependencies": {
     "@astrojs/cloudflare": "^14.4.11",
     "astro": "^7.5.0",
+    "jose": "^6.3.1",
     "wrangler": "^4.173.1"
   }
 }

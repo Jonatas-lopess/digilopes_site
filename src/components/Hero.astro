@@ -1,7 +1,21 @@
 ---
-import { Picture } from 'astro:assets';
-import escritorio from '../assets/images/escritorio 5x4.jpg';
-import { site } from '../site';
+import { env } from 'cloudflare:workers';
+import HeroFoto from './HeroFoto.astro';
+
+interface Props {
+  whatsappUrl: string;
+}
+
+const { whatsappUrl } = Astro.props;
+
+// Images are only optimized in prerendered pages, so this on-demand page takes
+// the built <picture> from the prerendered partial.
+const lerFoto = async () => {
+  const resposta = await env.ASSETS.fetch(new URL('/partials/hero-foto/', Astro.url));
+  if (!resposta.ok) throw new Error(`Hero photo partial: ${resposta.status}`);
+  return resposta.text();
+};
+const foto = import.meta.env.DEV ? null : await lerFoto();
 ---
 
 <section class="hero" aria-labelledby="hero-titulo">
@@ -23,7 +37,7 @@ import { site } from '../site';
       </p>
 
       <div class="hero__acoes">
-        <a class="botao botao--primario" href={site.whatsappUrl}>
+        <a class="botao botao--primario" href={whatsappUrl}>
           <img src="/icons/whatsapp-botao.svg" width="22" height="22" alt="" />
           Falar no WhatsApp
         </a>
@@ -34,16 +48,6 @@ import { site } from '../site';
       </div>
     </div>
 
-    <Picture
-      class="hero__foto"
-      src={escritorio}
-      formats={['avif']}
-      fallbackFormat="webp"
-      widths={[390, 516, 780, 890]}
-      sizes="(min-width: 64rem) min(55vw, 700px), calc(100vw - 48px)"
-      alt="Escritório da Digilopes, com estações de trabalho, cadeiras e uma prateleira com plantas e enfeites"
-      loading="eager"
-      fetchpriority="high"
-    />
+    {foto ? <Fragment set:html={foto} /> : <HeroFoto />}
   </div>
 </section>

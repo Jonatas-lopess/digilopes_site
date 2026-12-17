@@ -9,20 +9,27 @@ import Avaliacoes from '../components/Avaliacoes.astro';
 import Duvidas from '../components/Duvidas.astro';
 import Contato from '../components/Contato.astro';
 import { site } from '../site';
+import { lerParaPagina } from '../conteudo/armazenamento';
+import { linkWhatsapp } from '../conteudo/whatsapp';
+
+export const prerender = false;
+
+const { contato, servicos, avaliacoes, duvidas, numeros } = await lerParaPagina(Astro.cache);
+const whatsappUrl = linkWhatsapp(contato);
 ---
 
 <BaseLayout
   title={`${site.name} | ${site.tagline}`}
   description="Contabilidade sem complicação para Pessoa Física e MEI: IRPF, MEI, DASN-SIMEI e abertura de empresa."
 >
-  <SiteHeader />
+  <SiteHeader {whatsappUrl} />
   <main>
-    <Hero />
-    <ServiceCards />
-    <StatsBand />
+    <Hero {whatsappUrl} />
+    <ServiceCards {servicos} />
+    <StatsBand {numeros} horario={contato.horario} />
     <Sobre />
-    <Avaliacoes />
-    <Duvidas />
-    <Contato />
+    <Avaliacoes {avaliacoes} />
+    <Duvidas {duvidas} />
+    <Contato {contato} />
   </main>
 </BaseLayout>

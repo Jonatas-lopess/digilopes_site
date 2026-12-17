@@ -1,5 +1,11 @@
 ---
-import { servicos } from "../servicos";
+import type { Servico } from "../conteudo/modelo";
+
+interface Props {
+    servicos: Servico[];
+}
+
+const { servicos } = Astro.props;
 ---
 
 <section id="servicos" class="servicos" aria-labelledby="servicos-titulo">

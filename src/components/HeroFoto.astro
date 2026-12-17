@@ -1,0 +1,16 @@
+---
+import { Picture } from 'astro:assets';
+import escritorio from '../assets/images/escritorio 5x4.jpg';
+---
+
+<Picture
+  class="hero__foto"
+  src={escritorio}
+  formats={['avif']}
+  fallbackFormat="webp"
+  widths={[390, 516, 780, 890]}
+  sizes="(min-width: 64rem) min(55vw, 700px), calc(100vw - 48px)"
+  alt="Escritório da Digilopes, com estações de trabalho, cadeiras e uma prateleira com plantas e enfeites"
+  loading="eager"
+  fetchpriority="high"
+/>

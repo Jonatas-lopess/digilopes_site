@@ -1,10 +1,17 @@
 ---
-import { site } from "../site";
+import type { Conteudo } from "../conteudo/modelo";
+
+interface Props {
+    numeros: Conteudo["numeros"];
+    horario: string;
+}
+
+const { numeros, horario } = Astro.props;
 
 const stats = [
-    { icon: "estrela", value: "5 / 5", label: "Nota no Google" },
-    { icon: "documentos", value: "+5000", label: "Declarações entregues" },
-    { icon: "relogio", value: site.hours, label: "Horário de atendimento" },
+    { icon: "estrela", value: `${String(numeros.nota).replace(".", ",")} / 5`, label: "Nota no Google" },
+    { icon: "documentos", value: numeros.declaracoes, label: "Declarações entregues" },
+    { icon: "relogio", value: horario, label: "Horário de atendimento" },
 ];
 ---
 
