@@ -12,10 +12,10 @@ import { site } from '../site';
           <span class="acordeao__descricao">{resumo}</span>
         </span>
         <span class="acordeao__indicador">
-          <img class="acordeao__icone-abrir" src="/icons/down.svg" width="18" height="18" alt="" />
-          <img class="acordeao__icone-fechar" src="/icons/up.svg" width="18" height="18" alt="" />
+          <img class="acordeao__icone" src="/icons/down.svg" width="18" height="18" alt="" />
         </span>
       </summary>
+      <div class="acordeao__recorte">
       <div class="acordeao__painel">
         <div class="acordeao__documentos">
           <h3 class="acordeao__subtitulo">Documentos para separar</h3>
@@ -29,6 +29,7 @@ import { site } from '../site';
           <span>Falar no WhatsApp</span>
           <img src="/icons/externo.svg" width="15" height="15" alt="" />
         </a>
+      </div>
       </div>
     </details>
   ))}
@@ -49,4 +50,11 @@ import { site } from '../site';
     document.querySelector<HTMLDetailsElement>('.acordeao__item')?.setAttribute('open', '');
 
   addEventListener('hashchange', abrirDoEndereco);
+
+  // Enabled after the first paint, so the initially open service doesn't animate.
+  requestAnimationFrame(() =>
+    requestAnimationFrame(() =>
+      document.querySelector('.acordeao')?.classList.add('acordeao--animado'),
+    ),
+  );
 </script>

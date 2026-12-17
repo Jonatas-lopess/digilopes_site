@@ -1066,10 +1066,38 @@ body {
   navigation: auto;
 }
 
-::view-transition-old(root),
-::view-transition-new(root) {
+/* O cabeçalho tem grupo próprio e fica parado; o resto da página sai subindo e entra de baixo. */
+.cabecalho {
+  view-transition-name: cabecalho;
+}
+
+::view-transition-group(cabecalho),
+::view-transition-old(cabecalho),
+::view-transition-new(cabecalho) {
   animation-duration: var(--mov-pagina);
   animation-timing-function: var(--mov-curva);
+}
+
+::view-transition-old(root) {
+  animation: pagina-sai var(--mov-pagina) var(--mov-curva) both;
+}
+
+::view-transition-new(root) {
+  animation: pagina-entra var(--mov-pagina) var(--mov-curva) both;
+}
+
+@keyframes pagina-sai {
+  to {
+    opacity: 0;
+    translate: 0 -12px;
+  }
+}
+
+@keyframes pagina-entra {
+  from {
+    opacity: 0;
+    translate: 0 24px;
+  }
 }
 
 /* Movimento: entrada das seções ao rolar (teste; só onde há suporte) */
@@ -1227,9 +1255,39 @@ body {
   border-radius: var(--acordeao-indicador-raio);
 }
 
-.acordeao__item:not([open]) .acordeao__icone-fechar,
-.acordeao__item[open] .acordeao__icone-abrir {
-  display: none;
+.acordeao__item[open] .acordeao__icone {
+  rotate: 180deg;
+}
+
+/* A altura anima pela linha do grid; o recorte esconde o painel enquanto ela cresce. */
+.acordeao__item::details-content {
+  display: grid;
+  grid-template-rows: 0fr;
+}
+
+.acordeao__item[open]::details-content {
+  grid-template-rows: 1fr;
+}
+
+.acordeao__recorte {
+  min-height: 0;
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .acordeao--animado .acordeao__item {
+    transition: padding-bottom var(--mov-pagina) var(--mov-curva);
+  }
+
+  .acordeao--animado .acordeao__icone {
+    transition: rotate var(--mov-pagina) var(--mov-curva);
+  }
+
+  .acordeao--animado .acordeao__item::details-content {
+    transition:
+      grid-template-rows var(--mov-pagina) var(--mov-curva),
+      content-visibility var(--mov-pagina) allow-discrete;
+  }
 }
 
 .acordeao__painel {
