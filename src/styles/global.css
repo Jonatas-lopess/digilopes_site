@@ -119,6 +119,27 @@
   --sinal-icone-raio: 7px;
   --sinal-divisor-comprimento: 36px;
 
+  /* Avaliações */
+  --avaliacoes-padding: 40px 0 44px;
+  --avaliacoes-gap: 24px;
+  --avaliacoes-intro-gap: 12px;
+  --avaliacoes-colunas: 1;
+  --avaliacoes-lista-gap: 12px;
+  --avaliacao-padding: 18px;
+  --avaliacao-gap: 12px;
+  --avaliacao-raio: var(--servico-raio);
+  --avaliacao-autor-gap: 2px;
+
+  @media (min-width: 64rem) {
+    --avaliacoes-padding: 72px 0;
+    --avaliacoes-gap: 32px;
+    --avaliacoes-intro-gap: 16px;
+    --avaliacoes-colunas: 3;
+    --avaliacoes-lista-gap: 24px;
+    --avaliacao-padding: 24px;
+    --avaliacao-gap: 16px;
+  }
+
   /* Dúvidas */
   --duvidas-padding: 40px 0 22px;
   --duvidas-gap: 24px;
@@ -782,6 +803,73 @@ body {
   color: var(--cor-ardosia);
 }
 
+/* Avaliações */
+.avaliacoes {
+  padding: var(--avaliacoes-padding);
+}
+
+.avaliacoes__conteudo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--avaliacoes-gap);
+}
+
+.avaliacoes__intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--avaliacoes-intro-gap);
+}
+
+/* Flex em vez de grid: com 4 ou 5 itens, a última linha fica centralizada. */
+.avaliacoes__lista {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--avaliacoes-lista-gap);
+}
+
+.avaliacao {
+  display: flex;
+  flex-direction: column;
+  gap: var(--avaliacao-gap);
+  width: calc(
+    (100% - (var(--avaliacoes-colunas) - 1) * var(--avaliacoes-lista-gap)) / var(--avaliacoes-colunas)
+  );
+  padding: var(--avaliacao-padding);
+  background: var(--cor-superficie-servico);
+  border: var(--borda) solid var(--cor-linha);
+  border-radius: var(--avaliacao-raio);
+}
+
+.avaliacao__estrelas {
+  font: var(--tipo-indicador);
+  color: var(--cor-ambar);
+}
+
+.avaliacao__texto {
+  flex: 1;
+  margin: 0;
+  font: var(--tipo-corpo-menor);
+  color: var(--cor-leve);
+  overflow-wrap: anywhere;
+}
+
+.avaliacao__autor {
+  display: flex;
+  flex-direction: column;
+  gap: var(--avaliacao-autor-gap);
+  font: var(--tipo-servico);
+}
+
+.avaliacao__origem {
+  font: var(--tipo-legenda);
+  color: var(--cor-leve);
+}
+
+.avaliacoes__botao {
+  align-self: center;
+}
+
 /* Dúvidas */
 .duvidas {
   padding: var(--duvidas-padding);
@@ -932,12 +1020,14 @@ body {
 /* A timeline vem da seção (fixa), não do conteúdo que se move: evita tremor. */
 @supports (animation-timeline: view()) {
   .sobre,
+  .avaliacoes,
   .duvidas,
   .contato {
     view-timeline: --secao block;
   }
 
   .sobre__conteudo,
+  .avaliacoes__conteudo,
   .duvidas__conteudo,
   .contato__conteudo {
     animation: revelar linear both;
@@ -953,6 +1043,7 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   .sobre__conteudo,
+  .avaliacoes__conteudo,
   .duvidas__conteudo,
   .contato__conteudo {
     animation: none;
