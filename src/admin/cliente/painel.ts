@@ -1,5 +1,5 @@
 // Client script of /admin: fills the form from the saved content and sends it back on save.
-import type { Conteudo } from '../../conteudo/modelo';
+import type { Conteudo } from '../../content/modelo';
 
 type Campo = HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement;
 type Dados = Record<string, unknown>;

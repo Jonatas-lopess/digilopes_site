@@ -1,31 +1,32 @@
 ---
-import type { Duvida } from '../conteudo/modelo';
+import type { Duvida } from "../content/modelo";
 
 interface Props {
-  duvidas: Duvida[];
+    duvidas: Duvida[];
 }
 
 const { duvidas } = Astro.props;
 ---
 
 <section id="duvidas" class="duvidas" aria-labelledby="duvidas-titulo">
-  <div class="container duvidas__conteudo">
-    <div class="duvidas__intro">
-      <p class="etiqueta etiqueta--traco duvidas__etiqueta">Dúvidas</p>
-      <h2 id="duvidas-titulo" class="secao__titulo duvidas__titulo">Perguntas frequentes</h2>
-      <p class="duvidas__descricao">
-        Entenda o que separar para o IRPF, como regularizar seu MEI e por onde começar ao abrir uma empresa.
-      </p>
+    <div class="container duvidas__conteudo">
+        <div class="duvidas__intro">
+            <p class="etiqueta etiqueta--traco duvidas__etiqueta">Dúvidas</p>
+            <h2 id="duvidas-titulo" class="secao__titulo duvidas__titulo">
+                Perguntas frequentes
+            </h2>
+            <p class="duvidas__descricao">
+                Entenda o que separar para o IRPF, como regularizar seu MEI e
+                por onde começar ao abrir uma empresa.
+            </p>
+        </div>
+        <ul class="duvidas__lista">
+            {duvidas.map(({ pergunta, resposta }) => (
+                <li class="duvida">
+                    <h3 class="duvida__pergunta">{pergunta}</h3>
+                    <p class="duvida__resposta">{resposta}</p>
+                </li>
+            ))}
+        </ul>
     </div>
-    <ul class="duvidas__lista">
-      {
-        duvidas.map(({ pergunta, resposta }) => (
-          <li class="duvida">
-            <h3 class="duvida__pergunta">{pergunta}</h3>
-            <p class="duvida__resposta">{resposta}</p>
-          </li>
-        ))
-      }
-    </ul>
-  </div>
 </section>

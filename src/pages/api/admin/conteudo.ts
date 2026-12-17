@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
-import { gravar, invalidar } from '../../../conteudo/armazenamento';
-import { validar } from '../../../conteudo/validacao';
+import { gravar, invalidar } from '../../../content/armazenamento';
+import { validar } from '../../../content/validacao';
 
 export const prerender = false;
 

@@ -1,41 +1,52 @@
 ---
-import type { Conteudo } from '../conteudo/modelo';
-import { linkWhatsapp } from '../conteudo/whatsapp';
+import type { Conteudo } from "../content/modelo";
+import { linkWhatsapp } from "../content/whatsapp";
 
 interface Props {
-  contato: Conteudo['contato'];
+    contato: Conteudo["contato"];
 }
 
 const { contato } = Astro.props;
 ---
 
 <section id="contato" class="contato" aria-labelledby="contato-titulo">
-  <div class="container contato__conteudo">
-    <div class="contato__texto">
-      <p class="etiqueta etiqueta--traco">Contato</p>
-      <h2 id="contato-titulo" class="secao__titulo contato__titulo">
-        Vamos conversar sobre o seu caso?
-      </h2>
-      <p class="contato__corpo">
-        Conte brevemente se você precisa de ajuda com IRPF, MEI ou abertura de empresa.
-      </p>
-    </div>
+    <div class="container contato__conteudo">
+        <div class="contato__texto">
+            <p class="etiqueta etiqueta--traco">Contato</p>
+            <h2 id="contato-titulo" class="secao__titulo contato__titulo">
+                Vamos conversar sobre o seu caso?
+            </h2>
+            <p class="contato__corpo">
+                Conte brevemente se você precisa de ajuda com IRPF, MEI ou
+                abertura de empresa.
+            </p>
+        </div>
 
-    <div class="contato__cartao">
-      <a class="botao botao--primario contato__botao" href={linkWhatsapp(contato)}>
-        <img src="/icons/whatsapp-botao.svg" width="22" height="22" alt="" />
-        Falar no WhatsApp
-      </a>
-      <hr class="contato__divisor" />
-      <p class="contato__horario">
-        <span class="contato__horario-rotulo">Horário de atendimento</span>
-        <span class="contato__horario-valor">{contato.horario}</span>
-      </p>
-      <hr class="contato__divisor" />
-      <address class="contato__endereco">
-        <span class="contato__endereco-rotulo">Endereço</span>
-        <span class="contato__endereco-valor">{contato.endereco}</span>
-      </address>
+        <div class="contato__cartao">
+            <a
+                class="botao botao--primario contato__botao"
+                href={linkWhatsapp(contato)}
+            >
+                <img
+                    src="/icons/whatsapp-botao.svg"
+                    width="22"
+                    height="22"
+                    alt=""
+                />
+                Falar no WhatsApp
+            </a>
+            <hr class="contato__divisor" />
+            <p class="contato__horario">
+                <span class="contato__horario-rotulo">
+                    Horário de atendimento
+                </span>
+                <span class="contato__horario-valor">{contato.horario}</span>
+            </p>
+            <hr class="contato__divisor" />
+            <address class="contato__endereco">
+                <span class="contato__endereco-rotulo">Endereço</span>
+                <span class="contato__endereco-valor">{contato.endereco}</span>
+            </address>
+        </div>
     </div>
-  </div>
 </section>

@@ -3,7 +3,7 @@ import {
     avaliacoesVisiveis as visiveis,
     type Avaliacao,
     type Conteudo,
-} from "../conteudo/modelo";
+} from "../content/modelo";
 
 interface Props {
     avaliacoes: Conteudo["avaliacoes"];
@@ -11,15 +11,19 @@ interface Props {
 
 const { googleUrl, itens } = Astro.props.avaliacoes;
 
-const placeholders: Avaliacao[] = Array.from({ length: visiveis.min }, (_, i) => ({
-    autor: `Cliente ${i + 1}`,
-    estrelas: 5,
-    texto: "Exemplo visível só em desenvolvimento. Substitua por uma avaliação real do Google.",
-}));
+const placeholders: Avaliacao[] = Array.from(
+    { length: visiveis.min },
+    (_, i) => ({
+        autor: `Cliente ${i + 1}`,
+        estrelas: 5,
+        texto: "Exemplo visível só em desenvolvimento. Substitua por uma avaliação real do Google.",
+    }),
+);
 
-const source =
-    itens.length === 0 && import.meta.env.DEV ? placeholders : itens;
-const shown = source.toSorted((a, b) => b.estrelas - a.estrelas).slice(0, visiveis.max);
+const source = itens.length === 0 && import.meta.env.DEV ? placeholders : itens;
+const shown = source
+    .toSorted((a, b) => b.estrelas - a.estrelas)
+    .slice(0, visiveis.max);
 const stars = (rating: number) => "★".repeat(rating) + "☆".repeat(5 - rating);
 ---
 
@@ -47,7 +51,9 @@ const stars = (rating: number) => "★".repeat(rating) + "☆".repeat(5 - rating
                         >
                             {stars(estrelas)}
                         </span>
-                        <blockquote class="avaliacao__texto">{texto}</blockquote>
+                        <blockquote class="avaliacao__texto">
+                            {texto}
+                        </blockquote>
                         <p class="avaliacao__autor">
                             {autor}
                             <span class="avaliacao__origem">

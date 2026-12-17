@@ -20,8 +20,8 @@
 
 **Decision:**
 - Pages with no R2-backed content (layout-only, 404, etc.) stay prerendered.
-- All editable content is one R2 object, `content.json`; while it doesn't exist, pages render the defaults in `src/conteudo/modelo.ts`.
-- Pages that show that content use `export const prerender = false` and read it through `lerParaPagina` (`src/conteudo/armazenamento.ts`), which calls `Astro.cache.set({ maxAge, swr, tags })`. Cache provider is `cacheCloudflare()` from `@astrojs/cloudflare/cache` (needs adapter v14+), set in `astro.config.mjs`.
+- All editable content is one R2 object, `content.json`; while it doesn't exist, pages render the defaults in `src/content/modelo.ts`.
+- Pages that show that content use `export const prerender = false` and read it through `lerParaPagina` (`src/content/armazenamento.ts`), which calls `Astro.cache.set({ maxAge, swr, tags })`. Cache provider is `cacheCloudflare()` from `@astrojs/cloudflare/cache` (needs adapter v14+), set in `astro.config.mjs`.
 - When the admin saves, the save endpoint calls `context.cache.invalidate({ tags })` with the same single tag (`content`): one file, so one tag for all the pages that read it.
 - `imageService: 'compile'` only optimizes images in prerendered pages. On-demand pages include optimized images from a prerendered partial (see `Hero.astro` and `src/pages/partials/`).
 
