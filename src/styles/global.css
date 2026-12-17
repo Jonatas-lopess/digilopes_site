@@ -94,8 +94,10 @@
   --botao-secundario-padding: 16px 12px;
   --foto-largura: 516px;
   --foto-altura: 172px;
-  --foto-proporcao: auto;
   --foto-raio: 8px;
+  --foto-posicao: static;
+  --foto-mascara: none;
+  --hero-altura-min: 0;
 
   /* Atalhos de serviços */
   --servicos-padding: 0 0 24px;
@@ -273,9 +275,14 @@
     --acoes-gap: 12px;
     --botao-primario-flex: 0 0 auto;
     --botao-secundario-padding: 16px 20px;
-    --foto-altura: auto;
-    --foto-proporcao: 516 / 410;
+    --hero-altura-min: 410px;
+    --foto-margem: 16px;
+    --foto-largura-desktop: calc(0.55 * min(var(--pagina-largura), 100% - 2 * var(--pagina-margem)));
+    --foto-direita: max(var(--pagina-margem), (100% - var(--pagina-largura)) / 2);
+    --foto-altura: calc(100% - 2 * var(--foto-margem));
     --foto-raio: 10px;
+    --foto-posicao: absolute;
+    --foto-mascara: linear-gradient(to right, transparent, black 40%);
 
     --servicos-padding: 0 0 26px;
     --servicos-colunas: 4;
@@ -502,6 +509,7 @@ body {
 /* Apresentação (hero) */
 
 .hero {
+  position: relative;
   padding: var(--hero-padding);
 }
 
@@ -510,9 +518,12 @@ body {
   grid-template-columns: var(--hero-colunas);
   align-items: center;
   gap: var(--hero-gap);
+  min-height: var(--hero-altura-min);
 }
 
 .hero__texto {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   gap: var(--hero-texto-gap);
@@ -599,11 +610,14 @@ body {
 }
 
 .hero__foto {
-  width: 100%;
+  position: var(--foto-posicao);
+  top: var(--foto-margem);
+  right: var(--foto-direita);
+  width: var(--foto-largura-desktop, 100%);
   height: var(--foto-altura);
-  aspect-ratio: var(--foto-proporcao);
   object-fit: cover;
   border-radius: var(--foto-raio);
+  mask-image: var(--foto-mascara);
 }
 
 /* Atalhos de serviços */
