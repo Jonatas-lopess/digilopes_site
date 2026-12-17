@@ -1,28 +1,43 @@
 ---
 // TODO: point each service to its own page once those exist.
 const services = [
-  { label: 'Declaração de IRPF', icon: 'irpf', href: '#servicos' },
-  { label: 'Abertura e regularização de MEI', icon: 'mei', href: '#servicos' },
-  { label: 'DASN-SIMEI', icon: 'dasn', href: '#servicos' },
-  { label: 'Abertura de empresa', icon: 'empresa', href: '#servicos' },
+    { label: "Declaração de IRPF", icon: "irpf", href: "#servicos" },
+    {
+        label: "Abertura e regularização de MEI",
+        icon: "mei",
+        href: "#servicos",
+    },
+    { label: "DASN-SIMEI", icon: "dasn", href: "#servicos" },
+    { label: "Abertura de empresa", icon: "empresa", href: "#servicos" },
 ];
 ---
 
 <section id="servicos" class="servicos" aria-labelledby="servicos-titulo">
-  <div class="container servicos__conteudo">
-    <h2 id="servicos-titulo" class="etiqueta servicos__rotulo">Serviços</h2>
-    <ul class="servicos__lista">
-      {
-        services.map(({ label, icon, href }) => (
-          <li>
-            <a class="servico" href={href}>
-              <img src={`/icons/${icon}.svg`} width="21" height="21" alt="" />
-              <span class="servico__nome">{label}</span>
-              <img class="servico__chevron" src="/icons/chevron.svg" width="14" height="14" alt="" />
-            </a>
-          </li>
-        ))
-      }
-    </ul>
-  </div>
+    <div class="container servicos__conteudo">
+        <h2 id="servicos-titulo" class="etiqueta servicos__rotulo">
+            Serviços Principais
+        </h2>
+        <ul class="servicos__lista">
+            {services.map(({ label, icon, href }) => (
+                <li>
+                    <a class="servico" href={href}>
+                        <img
+                            src={`/icons/${icon}.svg`}
+                            width="21"
+                            height="21"
+                            alt=""
+                        />
+                        <span class="servico__nome">{label}</span>
+                        <img
+                            class="servico__chevron"
+                            src="/icons/chevron.svg"
+                            width="14"
+                            height="14"
+                            alt=""
+                        />
+                    </a>
+                </li>
+            ))}
+        </ul>
+    </div>
 </section>
