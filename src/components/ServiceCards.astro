@@ -6,6 +6,9 @@ interface Props {
 }
 
 const { servicos } = Astro.props;
+
+// The grid is designed for one row of 4; the rest are listed on /servicos.
+const MAX = 4;
 ---
 
 <section id="servicos" class="servicos" aria-labelledby="servicos-titulo">
@@ -14,7 +17,7 @@ const { servicos } = Astro.props;
             Serviços Principais
         </h2>
         <ul class="servicos__lista">
-            {servicos.map(({ slug, nome, icone }) => (
+            {servicos.slice(0, MAX).map(({ slug, nome, icone }) => (
                 <li>
                     <a class="servico" href={`/servicos#${slug}`}>
                         <img
