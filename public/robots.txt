@@ -2,3 +2,5 @@ User-agent: *
 Disallow: /admin
 Disallow: /api/
 Disallow: /partials/
+
+Sitemap: https://agenciadigilopes.com.br/sitemap.xml
